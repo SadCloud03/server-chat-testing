@@ -5,7 +5,7 @@ lock = threading.Lock()
 
 def do_broadcast(client_socket, message, clients):
     with lock:
-        for client in clients:
+        for client in list(clients): # this was changed due to a bug in iterating over clients
             if client != client_socket:
                 try:
                     client.send(message)
