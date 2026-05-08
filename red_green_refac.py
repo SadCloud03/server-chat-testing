@@ -48,7 +48,7 @@ def server_loop(server_sock):
 
     server_sock.close()
 
-# funcion 3 : 
+
 
 # ---- test 1 - the server accept coming clients ----
 def test_server_accept_loop(mocker):
