@@ -13,11 +13,19 @@ class client:
     def Crear_cliente(self):
         self.socket_cliente = conectar(self.PORT_SERVER, self.IP_SERVER)
 
-        self.nombre_cliente = input("Escriba su nombre: ")
+        # --- need some changes ----
+        # self.nombre_cliente = input("Escriba su nombre: ")
 
-        if self.nombre_cliente == "":
-            self.nombre_cliente = "Desconocido"
+        # if self.nombre_cliente == "":
+        #     self.nombre_cliente = "Desconocido"
 
+        try:
+            self.nombre_cliente = input("Escriba su nombre: ")
+            if self.nombre_cliente == "":
+                self.nombre_cliente = "Desconocido"
+        except (Exception, KeyboardInterrupt) as e:
+            self.socket_cliente = "desconocido"
+            
         try: 
             self.socket_cliente.send(f"[conectando] : {self.nombre_cliente}".encode())
             print("[for exit] : './salir'\n[for reconecting] : './reconnect'\n[see help] : './help'")
