@@ -66,7 +66,7 @@ pytest -v
 python3 validation_refac.py
 ```
 ```
-* The server starts on localhost:55000
+* The server starts on localhost:3000
 * Type /salir to shut down the server cleanly
 * Ctrl+C is handled — the server keeps running
 * Ctrl+Z is blocked — use /salir to exit
