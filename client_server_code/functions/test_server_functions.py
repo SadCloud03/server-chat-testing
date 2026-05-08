@@ -1,6 +1,5 @@
 import pytest
-from server_functions import do_broadcast, client_management
-
+from functions.server_functions import do_broadcast, client_management
 
 
 # tests for the do_broadcast function
@@ -61,7 +60,7 @@ def test_broadcast_no_other_clients(mocker):
 # ----- test 1 - Message received and broadcasted correctly -----
 def test_client_management_broadcasts_message(mocker, capsys):
     mock_socket = mocker.MagicMock()
-    mock_broadcast = mocker.patch("server_functions.do_broadcast")
+    mock_broadcast = mocker.patch("functions.server_functions.do_broadcast")
 
     # send one message then an empty bytes to break the loop
     mock_socket.recv.side_effect = [b"hola mundo", b""]
@@ -82,7 +81,7 @@ def test_client_management_broadcasts_message(mocker, capsys):
 # ----- test 2 - Client is removed on disconnect -----
 def test_client_management_removes_client_on_disconnect(mocker, capsys):
     mock_socket = mocker.MagicMock()
-    mocker.patch("server_functions.do_broadcast")
+    mocker.patch("functions.server_functions.do_broadcast")
 
     mock_socket.recv.side_effect = [b""]
 
@@ -98,7 +97,7 @@ def test_client_management_removes_client_on_disconnect(mocker, capsys):
 # ----- test 3 - Socket exception causes clean disconnect -----
 def test_client_management_handles_socket_exception(mocker, capsys):
     mock_socket = mocker.MagicMock()
-    mocker.patch("server_functions.do_broadcast")
+    mocker.patch("functions.server_functions.do_broadcast")
 
     mock_socket.recv.side_effect = Exception("connection reset")
 
@@ -119,7 +118,7 @@ def test_client_management_handles_socket_exception(mocker, capsys):
 # ----- test 4 - Connection and disconnection are logged -----
 def test_client_management_logs_connection_info(mocker, capsys):
     mock_socket = mocker.MagicMock()
-    mocker.patch("server_functions.do_broadcast")
+    mocker.patch("functions.server_functions.do_broadcast")
 
     mock_socket.recv.side_effect = [b""]
 
