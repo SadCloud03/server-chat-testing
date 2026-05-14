@@ -135,5 +135,5 @@ def test_create_server_socket(mocker):
     assert result == mock_socket_instance
 
 
-# if __name__ == "__main__":  
-#     server('localhost', 3001)
+if __name__ == "__main__":  
+    server('localhost', 3001)

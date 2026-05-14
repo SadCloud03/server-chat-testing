@@ -16,24 +16,24 @@ HOST = "localhost"
 
 # ---- helper functions ----
 
+# --- creates a real socket and connects to the server ---
 def make_client(host, port):
-    """creates a real socket and connects to the server"""
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     s.connect((host, port))
     s.settimeout(2)
     return s
 
 
+# --- drains the initial '[conection] : success' message ---
 def drain_connection_message(sock):
-    """drains the initial '[conection] : success' message"""
     try:
         sock.recv(1024)
     except:
         pass
 
 
+# --- reads all available messages from a socket until timeout ---
 def recv_messages(sock):
-    """reads all available messages from a socket until timeout"""
     messages = []
     try:
         while True:
@@ -73,9 +73,7 @@ def server():
 
     s.server_socket.close()
 
-# ==========================================
 # Multiple Connections
-# ==========================================
 
 # ----- test 1 - Message from one client reaches all others -----
 def test_message_reaches_all_other_clients(server):
@@ -198,9 +196,9 @@ def test_messages_arrive_in_order(server):
     receiver.close()
 
 
-# ==========================================
+
 # Unexpected Disconnections and Network Errors
-# ==========================================
+
 
 # ----- test 5 - Server detects disconnection and updates the client list -----
 def test_server_removes_client_on_disconnect(server):
